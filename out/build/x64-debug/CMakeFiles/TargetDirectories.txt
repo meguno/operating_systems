@@ -1,0 +1,3 @@
+C:/Users/acer/OneDrive/Desktop/прога/kollok_OS/out/build/x64-debug/CMakeFiles/kollok_OS.dir
+C:/Users/acer/OneDrive/Desktop/прога/kollok_OS/out/build/x64-debug/CMakeFiles/edit_cache.dir
+C:/Users/acer/OneDrive/Desktop/прога/kollok_OS/out/build/x64-debug/CMakeFiles/rebuild_cache.dir
