@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>My To-Do List API</title>
+	<style>
+		body {
+			font-family: sans-serif;
+			margin: 40px;
+			background: #f4f4f9;
+		}
+
+		.task-card {
+			background: white;
+			padding: 15px;
+			margin-bottom: 10px;
+			border-radius: 8px;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+			display: flex;
+			justify-content: space-between;
+		}
+
+		.status-done {
+			color: green;
+			font-weight: bold;
+		}
+
+		.status-todo {
+			color: orange;
+		}
+
+		h1 {
+			color: #333;
+		}
+	</style>
+</head>
+
+<body>
+	<h1>Управление задачами (CRUD API)</h1>
+	<div id="tasks-container">Загрузка задач...</div>
+
+	<script>
+		fetch('/tasks')
+			.then(response => response.json())
+			.then(data => {
+				const container = document.getElementById('tasks-container');
+				container.innerHTML = '';
+				data.forEach(task => {
+					const card = document.createElement('div');
+					card.className = 'task-card';
+					card.innerHTML = `
+                        <div>
+                            <strong>${task.title}</strong> (ID: ${task.id})<br>
+                            <small>${task.description}</small>
+                        </div>
+                        <div class="status-${task.status}">${task.status.toUpperCase()}</div>
+                    `;
+					container.appendChild(card);
+				});
+			});
+	</script>
+</body>
+
+</html>
